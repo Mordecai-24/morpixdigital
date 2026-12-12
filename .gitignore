@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Dependencies
+vendor/
+
+# Logs and cache contents (keep the folders themselves)
+storage/logs/*
+storage/cache/*
+!storage/logs/.gitkeep
+!storage/cache/.gitkeep
+
+# Uploaded files (keep the folders themselves)
+public/uploads/portfolio/*
+public/uploads/blog/*
+!public/uploads/portfolio/.gitkeep
+!public/uploads/blog/.gitkeep
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
