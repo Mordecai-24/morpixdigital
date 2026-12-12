@@ -2,99 +2,42 @@
 declare(strict_types=1);
 
 /**
- * TEMPORARY environment test. Replaced in Stage 3.
+ * Front controller: every request that is not a real file ends up here.
  */
 
-$root = dirname(__DIR__);
-$checks = [];
+define('ROOT_PATH', dirname(__DIR__));
+define('PUBLIC_PATH', __DIR__);
 
-// 1. PHP version and extensions we will need
-$checks['PHP version (8.1 or newer needed)'] = PHP_VERSION;
+require ROOT_PATH . '/vendor/autoload.php';
 
-foreach (['pdo_mysql', 'mbstring', 'fileinfo', 'gd', 'curl', 'openssl'] as $extension) {
-    $checks['Extension: ' . $extension] = extension_loaded($extension) ? 'OK' : 'MISSING';
-}
+use App\Core\Env;
+use App\Core\Router;
+use App\Security\SecurityHeaders;
 
-// 2. Composer and PHPMailer
-$autoload = $root . '/vendor/autoload.php';
+Env::load(ROOT_PATH . '/.env');
 
-if (is_file($autoload)) {
-    require $autoload;
-    $checks['Composer autoload'] = 'OK';
-    $checks['PHPMailer class'] = class_exists(\PHPMailer\PHPMailer\PHPMailer::class) ? 'OK' : 'MISSING';
-} else {
-    $checks['Composer autoload'] = 'MISSING (run composer require phpmailer/phpmailer)';
-}
+date_default_timezone_set('Africa/Nairobi');
 
-// 3. Read the .env file (simple KEY=value lines)
-$env = [];
-$envFile = $root . '/.env';
+// Show errors while developing; log them quietly in production.
+error_reporting(E_ALL);
+ini_set('display_errors', Env::isDebug() ? '1' : '0');
+ini_set('log_errors', '1');
+ini_set('error_log', ROOT_PATH . '/storage/logs/php-error.log');
 
-if (is_file($envFile)) {
-    foreach (file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
-        $line = trim($line);
+set_exception_handler(static function (Throwable $exception): void {
+    error_log((string) $exception);
 
-        if ($line === '' || $line[0] === '#' || !str_contains($line, '=')) {
-            continue;
-        }
-
-        [$key, $value] = explode('=', $line, 2);
-        $env[trim($key)] = trim($value);
+    if (!headers_sent()) {
+        http_response_code(500);
     }
-    $checks['.env file'] = 'OK (' . count($env) . ' values read)';
-} else {
-    $checks['.env file'] = 'MISSING';
-}
 
-// 4. Database connection
-try {
-    $dsn = sprintf(
-        'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-        $env['DB_HOST'] ?? '',
-        $env['DB_PORT'] ?? '3306',
-        $env['DB_NAME'] ?? ''
-    );
+    echo Env::isDebug()
+        ? '<pre>' . htmlspecialchars((string) $exception, ENT_QUOTES, 'UTF-8') . '</pre>'
+        : 'Something went wrong. Please try again later.';
+});
 
-    $pdo = new PDO($dsn, $env['DB_USER'] ?? '', $env['DB_PASS'] ?? '', [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    ]);
+SecurityHeaders::send();
 
-    $checks['Database connection'] = 'OK (MySQL ' . $pdo->getAttribute(PDO::ATTR_SERVER_VERSION) . ')';
-} catch (PDOException $exception) {
-    $checks['Database connection'] = 'FAILED: ' . $exception->getMessage();
-}
+$routes = require ROOT_PATH . '/config/routes.php';
 
-// 5. Routing: show the URL that Apache handed us
-$requestedPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$checks['Requested URL path'] = $requestedPath;
-
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
-}
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <title>Environment Test</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #ddd; }
-    </style>
-</head>
-<body>
-    <h1>Morpix Digital: Environment Test</h1>
-    <table>
-        <?php foreach ($checks as $label => $result): ?>
-            <tr>
-                <th><?= e($label) ?></th>
-                <td><?= e((string) $result) ?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
-</body>
-</html>
+(new Router($routes, ROOT_PATH . '/pages'))->dispatch();
