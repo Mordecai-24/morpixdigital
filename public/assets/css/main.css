@@ -4,174 +4,229 @@
    ========================================================================== */
 
 :root {
-    /* Brand colors (taken from the logo) */
-    --color-brand: #ff741f;        /* logo orange: fills and accents */
-    --color-brand-dark: #ea6a1c;   /* hover fill */
-    --color-brand-text: #b75316;   /* orange used as TEXT on white (readable contrast) */
-    --color-brand-tint: #fff3eb;   /* very light orange highlight */
+  /* Brand colors (taken from the logo) */
+  --color-brand: #ff741f; /* logo orange: fills and accents */
+  --color-brand-dark: #ea6a1c; /* hover fill */
+  --color-brand-text: #b75316; /* orange used as TEXT on white (readable contrast) */
+  --color-brand-tint: #fff3eb; /* very light orange highlight */
 
-    /* Neutrals */
-    --color-ink: #111111;
-    --color-muted: #525252;
-    --color-line: #e5e5e5;
-    --color-surface: #f7f7f7;
+  /* Neutrals */
+  --color-ink: #111111;
+  --color-muted: #525252;
+  --color-line: #e5e5e5;
+  --color-surface: #f7f7f7;
 
-    /* Fonts */
-    --font-heading: 'Poppins', system-ui, sans-serif;
-    --font-body: 'Open Sans', system-ui, sans-serif;
+  /* Fonts */
+  --font-heading: "Poppins", system-ui, sans-serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
 
-    /* Typography sizes */
-    --text-h1: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);  /* page title */
-    --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);      /* section title */
-    --text-h3: 1.25rem;                                   /* card / small title */
-    --text-body: 1rem;
-    --text-small: 0.875rem;
-    --text-button: 0.9375rem;
-    --space-paragraph: 1rem;                              /* gap between paragraphs */
+  /* Typography sizes */
+  --text-h1: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem); /* page title */
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); /* section title */
+  --text-h3: 1.25rem; /* card / small title */
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-button: 0.9375rem;
+  --space-paragraph: 1rem; /* gap between paragraphs */
 
-    /* Layout */
-    --space-section: clamp(3.5rem, 2.5rem + 4vw, 6rem);  /* vertical padding of sections */
-    --container-max: 1200px;
-    --container-padding: 15px;                            /* mobile side padding */
-    --radius: 6px;
+  /* Layout */
+  --space-section: clamp(
+    3.5rem,
+    2.5rem + 4vw,
+    6rem
+  ); /* vertical padding of sections */
+  --container-max: 1200px;
+  --container-padding: 15px; /* mobile side padding */
+  --radius: 6px;
 }
 
 /* ---------- Layout ---------- */
 
 .site-container {
-    width: 100%;
-    max-width: var(--container-max);
-    margin-inline: auto;
-    padding-inline: var(--container-padding);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
 }
 
 @media (min-width: 768px) {
-    .site-container {
-        --container-padding: 24px;
-    }
+  .site-container {
+    --container-padding: 24px;
+  }
 }
 
 .section {
-    padding-block: var(--space-section);
+  padding-block: var(--space-section);
 }
 
 .section--tint {
-    background-color: var(--color-surface);
+  background-color: var(--color-surface);
 }
 
 /* ---------- Typography ---------- */
 
 .heading {
-    font-family: var(--font-heading);
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink);
 }
 
-.heading--page    { font-size: var(--text-h1); }
-.heading--section { font-size: var(--text-h2); }
-.heading--card    { font-size: var(--text-h3); }
-.heading--footer  { font-size: 1rem; }
+.heading--page {
+  font-size: var(--text-h1);
+}
+.heading--section {
+  font-size: var(--text-h2);
+}
+.heading--card {
+  font-size: var(--text-h3);
+}
+.heading--footer {
+  font-size: 1rem;
+}
 
 .text {
-    font-size: var(--text-body);
-    line-height: 1.7;
-    color: var(--color-muted);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--color-muted);
 }
 
 .text + .text {
-    margin-top: var(--space-paragraph);
+  margin-top: var(--space-paragraph);
 }
 
 .text--small {
-    font-size: var(--text-small);
+  font-size: var(--text-small);
 }
 
 /* ---------- Buttons ---------- */
 
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    font-family: var(--font-heading);
-    font-size: var(--text-button);
-    font-weight: 500;
-    line-height: 1.25;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-heading);
+  font-size: var(--text-button);
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .btn--primary {
-    background-color: var(--color-brand);
-    color: var(--color-ink);   /* black on orange is readable; white would not be */
+  background-color: var(--color-brand);
+  color: var(--color-ink); /* black on orange is readable; white would not be */
 }
 
 .btn--primary:hover {
-    background-color: var(--color-brand-dark);
+  background-color: var(--color-brand-dark);
 }
 
 .btn--secondary {
-    border-color: var(--color-ink);
-    color: var(--color-ink);
-    background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  background-color: transparent;
 }
 
 .btn--secondary:hover {
-    background-color: var(--color-ink);
-    color: #ffffff;
+  background-color: var(--color-ink);
+  color: #ffffff;
 }
 
 .btn--small {
-    padding: 0.5rem 1.125rem;
+  padding: 0.5rem 1.125rem;
 }
 
 /* ---------- Accessibility ---------- */
 
 :focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 2px;
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
+  position: absolute;
+  left: -9999px;
+  top: 0;
 }
 
 .skip-link:focus {
-    left: 15px;
-    top: 15px;
-    z-index: 100;
-    padding: 0.5rem 1rem;
-    background-color: #ffffff;
-    color: var(--color-ink);
-    border: 1px solid var(--color-ink);
+  left: 15px;
+  top: 15px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background-color: #ffffff;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
 }
 
 /* ---------- Floating WhatsApp button ---------- */
 
 .whatsapp-float {
-    position: fixed;
-    right: 15px;
-    bottom: max(15px, env(safe-area-inset-bottom));
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 9999px;
-    background-color: #25d366;
-    color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    transition: background-color 0.2s;
+  position: fixed;
+  right: 15px;
+  bottom: max(15px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  background-color: #25d366;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s;
 }
 
 .whatsapp-float:hover {
-    background-color: #1ebe5b;
+  background-color: #1ebe5b;
+}
+
+/* ---------- Text link with arrow ---------- */
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-button);
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--color-brand-text);
+}
+
+/* ---------- Dark section (white text on black) ---------- */
+
+.section--dark {
+  background-color: var(--color-ink);
+}
+
+.section--dark .heading {
+  color: #ffffff;
+}
+
+.section--dark .text {
+  color: #d4d4d4;
+}
+
+.section--dark .link {
+  color: #ffffff;
+}
+
+.section--dark .link:hover {
+  color: var(--color-brand);
 }
