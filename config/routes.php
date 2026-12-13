@@ -15,6 +15,7 @@ return [
     '/services/website-maintenance'  => 'services/website-maintenance.php',
     '/portfolio'                     => 'portfolio.php',
     '/blog'                          => 'blog/index.php',
+    '/blog/category/{slug}'          => 'blog/index.php',
     '/blog/{slug}'                   => 'blog/show.php',
     '/contact'                       => 'contact.php',
     '/terms'                         => 'terms.php',

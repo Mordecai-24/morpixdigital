@@ -70,3 +70,46 @@ CREATE TABLE IF NOT EXISTS email_logs (
     PRIMARY KEY (id),
     KEY idx_email_logs_type_date (email_type, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- ---------------------------------------------------------------------------
+-- Blog categories
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS blog_categories (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name        VARCHAR(80) NOT NULL,
+    slug        VARCHAR(100) NOT NULL,
+    created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_blog_categories_name (name),
+    UNIQUE KEY uq_blog_categories_slug (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Blog posts. "content" is sanitized HTML.
+-- A post is public only when status = 'published' AND published_at <= now.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS blog_posts (
+    id                  INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    category_id         INT UNSIGNED NOT NULL,
+    title               VARCHAR(200) NOT NULL,
+    slug                VARCHAR(200) NOT NULL,
+    excerpt             VARCHAR(300) NOT NULL,
+    content             MEDIUMTEXT NOT NULL,
+    featured_image      VARCHAR(255) NULL DEFAULT NULL COMMENT 'Path inside public/uploads, e.g. blog/abc123.jpg',
+    featured_image_alt  VARCHAR(200) NULL DEFAULT NULL,
+    author_name         VARCHAR(100) NOT NULL DEFAULT 'Morpix Digital',
+    status              ENUM('draft', 'published') NOT NULL DEFAULT 'draft',
+    published_at        DATETIME NULL DEFAULT NULL,
+    seo_title           VARCHAR(70) NULL DEFAULT NULL,
+    meta_description    VARCHAR(170) NULL DEFAULT NULL,
+    canonical_url       VARCHAR(500) NULL DEFAULT NULL,
+    created_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at          TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_blog_posts_slug (slug),
+    KEY idx_blog_posts_listing (status, published_at),
+    KEY idx_blog_posts_category (category_id, status, published_at),
+    CONSTRAINT fk_blog_posts_category FOREIGN KEY (category_id)
+        REFERENCES blog_categories (id) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

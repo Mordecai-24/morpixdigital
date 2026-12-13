@@ -13,9 +13,9 @@ $robots      = $seo['robots'] ?? 'index, follow';
 $canonical   = $seo['canonical'] ?? canonical_url();
 $ogType      = $seo['og_type'] ?? 'website';
 $ogImagePath = $seo['og_image'] ?? 'images/og-default.jpg';
-$ogImage     = is_file(PUBLIC_PATH . '/assets/' . $ogImagePath)
+$ogImage     = $seo['og_image_url'] ?? (is_file(PUBLIC_PATH . '/assets/' . $ogImagePath)
     ? rtrim((string) \App\Core\Env::get('APP_URL', ''), '/') . '/assets/' . $ogImagePath
-    : '';
+    : '');
 $showCanonical = !str_contains($robots, 'noindex');
 ?>
 <!DOCTYPE html>

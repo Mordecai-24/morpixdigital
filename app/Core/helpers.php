@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use App\Core\Env;
@@ -152,4 +153,15 @@ function icon(string $name, string $class = 'h-5 w-5'): string
     return '<svg class="' . e($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         . 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
         . $shapes[$name] . '</svg>';
+}
+
+
+/** Public URL of an uploaded file (inside public/uploads), or the gray placeholder when there is none. */
+function upload_url(?string $path): string
+{
+    if ($path === null || $path === '') {
+        return asset('images/placeholder.svg');
+    }
+
+    return base_path() . '/uploads/' . ltrim($path, '/');
 }
