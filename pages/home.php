@@ -3,6 +3,8 @@
  * Home page.
  */
 
+use App\Repositories\PortfolioRepository;
+
 // ---------------------------------------------------------------------------
 // SEO
 // ---------------------------------------------------------------------------
@@ -49,31 +51,19 @@ $website = [
 $jsonLd = [$organization, $website];
 
 // ---------------------------------------------------------------------------
-// PLACEHOLDER CONTENT
-// Featured projects: replaced by a database query in the Portfolio step.
-// Testimonials: replace with your genuine Google reviews. Do not invent any.
+// Featured projects come from the database (managed in the admin dashboard).
+// If the database is unavailable, the section is simply hidden.
 // ---------------------------------------------------------------------------
-$featuredProjects = [
-    [
-        'title'       => 'Featured Project One',
-        'description' => 'Placeholder: a short description of this website and who it was built for.',
-        'image'       => 'images/placeholder.svg',
-        'url'         => url('/portfolio'),
-    ],
-    [
-        'title'       => 'Featured Project Two',
-        'description' => 'Placeholder: a short description of this website and who it was built for.',
-        'image'       => 'images/placeholder.svg',
-        'url'         => url('/portfolio'),
-    ],
-    [
-        'title'       => 'Featured Project Three',
-        'description' => 'Placeholder: a short description of this website and who it was built for.',
-        'image'       => 'images/placeholder.svg',
-        'url'         => url('/portfolio'),
-    ],
-];
+try {
+    $featuredProjects = (new PortfolioRepository())->featured(3);
+} catch (Throwable $exception) {
+    error_log('Featured projects query failed: ' . $exception->getMessage());
+    $featuredProjects = [];
+}
 
+// ---------------------------------------------------------------------------
+// PLACEHOLDER testimonials: replace with your genuine Google reviews. Do not invent any.
+// ---------------------------------------------------------------------------
 $testimonials = [
     [
         'quote'  => 'Placeholder: a genuine Google review from one of our clients will appear here.',
@@ -166,38 +156,30 @@ require ROOT_PATH . '/components/header.php';
     </div>
 </section>
 
-<!-- Featured portfolio -->
-<section class="section">
-    <div class="site-container">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-            <div class="max-w-2xl">
-                <h2 class="heading heading--section">Featured Projects</h2>
-                <p class="text mt-4">A selection of websites we have designed and built for our clients.</p>
+<!-- Featured portfolio (hidden when there are no featured projects) -->
+<?php if ($featuredProjects !== []): ?>
+    <section class="section">
+        <div class="site-container">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div class="max-w-2xl">
+                    <h2 class="heading heading--section">Featured Projects</h2>
+                    <p class="text mt-4">A selection of websites we have designed and built for our clients.</p>
+                </div>
+                <a href="<?= e(url('/portfolio')) ?>" class="link">View all projects <span aria-hidden="true">&rarr;</span></a>
             </div>
-            <a href="<?= e(url('/portfolio')) ?>" class="link">View all projects <span aria-hidden="true">&rarr;</span></a>
-        </div>
 
-        <div class="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-            <?php foreach ($featuredProjects as $project): ?>
-                <?php $isExternal = str_starts_with($project['url'], 'http'); ?>
-                <article>
-                    <img src="<?= e(asset($project['image'])) ?>"
-                         alt="Preview of the <?= e($project['title']) ?> website"
-                         width="1200" height="900"
-                         loading="lazy"
-                         class="aspect-[4/3] w-full border border-line object-cover">
-                    <h3 class="heading heading--card mt-5"><?= e($project['title']) ?></h3>
-                    <p class="text mt-2"><?= e($project['description']) ?></p>
-                    <a href="<?= e($project['url']) ?>"
-                       class="btn btn--secondary btn--small mt-5"
-                       <?= $isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
-                        View Project<span class="sr-only">: <?= e($project['title']) ?></span>
-                    </a>
-                </article>
-            <?php endforeach; ?>
+            <div class="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+                <?php foreach ($featuredProjects as $project): ?>
+                    <?php
+                    $projectButtonLabel = 'View Project';
+                    $projectFallbackUrl = url('/portfolio');
+                    require ROOT_PATH . '/components/project-card.php';
+                    ?>
+                <?php endforeach; ?>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+<?php endif; ?>
 
 <!-- Testimonials -->
 <section class="section section--tint">
@@ -220,7 +202,6 @@ require ROOT_PATH . '/components/header.php';
     </div>
 </section>
 
-<!-- Call to action -->
 <?php require ROOT_PATH . '/components/cta.php'; ?>
 
 <?php require ROOT_PATH . '/components/footer.php'; ?>
