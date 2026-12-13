@@ -230,3 +230,88 @@
 .section--dark .link:hover {
   color: var(--color-brand);
 }
+
+
+/* ---------- Forms ---------- */
+
+:root {
+    --color-success: #166534;
+    --color-danger: #b91c1c;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink);
+}
+
+.form-input {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #737373;
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem; /* 16px stops iPhones zooming in on focus */
+    line-height: 1.5;
+}
+
+.form-input:focus {
+    border-color: var(--color-ink);
+    outline: 2px solid var(--color-ink);
+    outline-offset: 0;
+}
+
+textarea.form-input {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.form-input--error {
+    border-color: var(--color-danger);
+}
+
+.form-error {
+    margin-top: 0.375rem;
+    font-size: var(--text-small);
+    color: var(--color-danger);
+}
+
+.form-hint {
+    margin-top: 0.375rem;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+}
+
+/* Honeypot field: off-screen for people, still visible to bots that read the HTML. */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--color-ink);
+    background-color: var(--color-surface);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--color-ink);
+}
+
+.alert--error {
+    border-left-color: var(--color-danger);
+}
+
+.alert--success {
+    border-left-color: var(--color-success);
+}

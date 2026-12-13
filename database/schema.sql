@@ -1,5 +1,6 @@
 -- Morpix Digital database schema
 -- Import into the morpix_digital database (phpMyAdmin > Import).
+-- Safe to import again: existing tables are left untouched.
 -- Tables are added step by step as each feature is built.
 
 SET NAMES utf8mb4;
@@ -20,4 +21,52 @@ CREATE TABLE IF NOT EXISTS portfolio_projects (
     updated_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_portfolio_listing (is_published, is_featured, sort_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Customer inquiries from the contact form
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS inquiries (
+    id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    full_name   VARCHAR(100) NOT NULL,
+    email       VARCHAR(190) NOT NULL,
+    phone       VARCHAR(30) NULL DEFAULT NULL,
+    service     VARCHAR(50) NOT NULL,
+    message     TEXT NOT NULL,
+    status      ENUM('new', 'in_progress', 'closed') NOT NULL DEFAULT 'new',
+    is_read     TINYINT(1) NOT NULL DEFAULT 0,
+    ip_hash     CHAR(64) NULL DEFAULT NULL COMMENT 'Keyed hash of the visitor IP, never the raw address',
+    created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_inquiries_read (is_read),
+    KEY idx_inquiries_status_date (status, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Rate limiting counters (one row per action + visitor, hashed)
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS rate_limits (
+    rate_key      CHAR(64) NOT NULL,
+    action        VARCHAR(40) NOT NULL,
+    hits          INT UNSIGNED NOT NULL DEFAULT 1,
+    window_start  DATETIME NOT NULL,
+    PRIMARY KEY (rate_key),
+    KEY idx_rate_limits_window (window_start)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Log of emails the website tried to send.
+-- "accepted" means the SMTP server accepted the message. It does NOT prove delivery.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS email_logs (
+    id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    email_type     VARCHAR(40) NOT NULL,
+    recipient      VARCHAR(255) NOT NULL,
+    subject        VARCHAR(255) NOT NULL,
+    status         ENUM('accepted', 'failed') NOT NULL,
+    error_message  VARCHAR(500) NULL DEFAULT NULL,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_email_logs_type_date (email_type, created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
