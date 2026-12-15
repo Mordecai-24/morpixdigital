@@ -2,7 +2,9 @@
 declare(strict_types=1);
 
 /**
- * URL => page file inside the /pages folder.
+ * URL => page file.
+ * Files starting with "admin/" live in the /admin folder and require a signed-in administrator.
+ * All others live in the /pages folder.
  * {slug} and {token} match lowercase letters, numbers and hyphens and are passed to the page as $params.
  * A route whose page file does not exist yet simply shows the 404 page.
  */
@@ -24,4 +26,9 @@ return [
     '/newsletter/token'              => 'newsletter/token.php',
     '/newsletter/confirm/{token}'    => 'newsletter/confirm.php',
     '/newsletter/unsubscribe/{token}' => 'newsletter/unsubscribe.php',
+
+    // Admin area
+    '/admin'                         => 'admin/dashboard.php',
+    '/admin/login'                   => 'admin/login.php',
+    '/admin/logout'                  => 'admin/logout.php',
 ];

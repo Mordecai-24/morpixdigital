@@ -76,4 +76,32 @@ final class Session
         self::start();
         unset($_SESSION[$key]);
     }
+
+    /** Issue a new session ID and delete the old one. Call this at sign-in to prevent session fixation. */
+    public static function regenerate(): void
+    {
+        self::start();
+        session_regenerate_id(true);
+    }
+
+    /** End the session completely, including the browser's cookie. */
+    public static function destroy(): void
+    {
+        self::start();
+        $_SESSION = [];
+
+        if (ini_get('session.use_cookies')) {
+            $params = session_get_cookie_params();
+            setcookie(session_name(), '', [
+                'expires'  => time() - 42000,
+                'path'     => $params['path'],
+                'domain'   => $params['domain'],
+                'secure'   => $params['secure'],
+                'httponly' => $params['httponly'],
+                'samesite' => $params['samesite'] ?? 'Lax',
+            ]);
+        }
+
+        session_destroy();
+    }
 }

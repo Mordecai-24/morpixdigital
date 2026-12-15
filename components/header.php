@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Top of every public page.
  * Pages set $seo (and optionally $jsonLd) BEFORE including this file.
@@ -20,6 +21,7 @@ $showCanonical = !str_contains($robots, 'noindex');
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -47,42 +49,15 @@ $showCanonical = !str_contains($robots, 'noindex');
         <link rel="icon" type="image/png" href="<?= e(asset('images/favicon.png')) ?>">
     <?php endif; ?>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap">
-
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            DEFAULT: 'var(--color-brand)',
-                            dark: 'var(--color-brand-dark)',
-                            tint: 'var(--color-brand-tint)',
-                            text: 'var(--color-brand-text)'
-                        },
-                        ink: 'var(--color-ink)',
-                        muted: 'var(--color-muted)',
-                        line: 'var(--color-line)',
-                        surface: 'var(--color-surface)'
-                    },
-                    fontFamily: {
-                        heading: ['Poppins', 'system-ui', 'sans-serif'],
-                        body: ['"Open Sans"', 'system-ui', 'sans-serif']
-                    }
-                }
-            }
-        };
-    </script>
-
-    <link rel="stylesheet" href="<?= e(asset('css/main.css')) ?>">
+    <?php require ROOT_PATH . '/components/head-assets.php'; ?>
 
     <?php foreach ($jsonLd as $schema): ?>
-        <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+        <script type="application/ld+json">
+            <?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>
+        </script>
     <?php endforeach; ?>
 </head>
+
 <body class="flex min-h-screen flex-col bg-white font-body text-ink antialiased">
     <a class="skip-link" href="#main">Skip to main content</a>
 

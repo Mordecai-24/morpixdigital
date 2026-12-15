@@ -136,3 +136,19 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
     UNIQUE KEY uq_newsletter_confirm_token (confirm_token_hash),
     KEY idx_newsletter_status (status, confirmed_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Administrators (accounts are created with bin/create-admin.php)
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS admins (
+    id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    email          VARCHAR(190) NOT NULL,
+    name           VARCHAR(100) NOT NULL,
+    password_hash  VARCHAR(255) NOT NULL,
+    is_active      TINYINT(1) NOT NULL DEFAULT 1,
+    last_login_at  DATETIME NULL DEFAULT NULL,
+    created_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_admins_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

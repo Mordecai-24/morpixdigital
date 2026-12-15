@@ -4,20 +4,60 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Core\Database;
+use App\Core\Env;
 use PDO;
+use RuntimeException;
 
 /**
- * Database-backed rate limiting: at most $maxHits attempts per visitor per time window.
+ * Database-backed rate limiting.
+ *
+ * tooMany()                      counts every attempt (contact and newsletter forms).
+ * blocked() / fail() / clear()   count failures only, and can be keyed by visitor IP or by an
+ *                                account identifier such as an email (admin login).
  */
 final class RateLimiter
 {
-    /**
-     * Counts one attempt and tells you whether the visitor is now over the limit.
-     */
+    /** Counts one attempt and tells you whether the visitor is now over the limit. */
     public static function tooMany(string $action, int $maxHits, int $windowSeconds): bool
     {
+        return self::increment(ClientIp::hashed($action), $action, $windowSeconds) > $maxHits;
+    }
+
+    /**
+     * Has this visitor (or account, when $identifier is given) already failed $maxFailures times in the window?
+     * Does not count anything itself.
+     */
+    public static function blocked(string $action, int $maxFailures, int $windowSeconds, ?string $identifier = null): bool
+    {
+        $statement = Database::connection()->prepare(
+            'SELECT hits FROM rate_limits
+             WHERE rate_key = :rate_key AND window_start >= (NOW() - INTERVAL :window SECOND)'
+        );
+        $statement->bindValue(':rate_key', self::key($action, $identifier));
+        $statement->bindValue(':window', $windowSeconds, PDO::PARAM_INT);
+        $statement->execute();
+
+        $hits = $statement->fetchColumn();
+
+        return $hits !== false && (int) $hits >= $maxFailures;
+    }
+
+    /** Record one failure. */
+    public static function fail(string $action, int $windowSeconds, ?string $identifier = null): void
+    {
+        self::increment(self::key($action, $identifier), $action, $windowSeconds);
+    }
+
+    /** Forget the failures (after a successful sign-in). */
+    public static function clear(string $action, ?string $identifier = null): void
+    {
+        $statement = Database::connection()->prepare('DELETE FROM rate_limits WHERE rate_key = :rate_key');
+        $statement->execute([':rate_key' => self::key($action, $identifier)]);
+    }
+
+    private static function increment(string $key, string $action, int $windowSeconds): int
+    {
         $pdo = Database::connection();
-        $key = ClientIp::hashed($action);
 
         // One atomic statement: start a new window if the old one expired, otherwise count up.
         $statement = $pdo->prepare(
@@ -42,6 +82,22 @@ final class RateLimiter
             $pdo->exec('DELETE FROM rate_limits WHERE window_start < (NOW() - INTERVAL 1 DAY)');
         }
 
-        return $hits > $maxHits;
+        return $hits;
+    }
+
+    /** The stored key: a keyed hash of the visitor's IP, or of the account identifier. */
+    private static function key(string $action, ?string $identifier): string
+    {
+        if ($identifier === null) {
+            return ClientIp::hashed($action);
+        }
+
+        $secret = (string) Env::get('APP_KEY', '');
+
+        if ($secret === '') {
+            throw new RuntimeException('APP_KEY is not set in .env');
+        }
+
+        return hash_hmac('sha256', 'id|' . $action . '|' . strtolower($identifier), $secret);
     }
 }

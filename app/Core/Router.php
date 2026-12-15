@@ -3,13 +3,17 @@ declare(strict_types=1);
 
 namespace App\Core;
 
+use App\Security\Auth;
+
 /**
  * Matches the requested URL to a page file and loads it.
  */
 final class Router
 {
+    private const ADMIN_LOGIN_FILE = 'admin/login.php';
+
     /**
-     * @param array<string, string> $routes URL pattern => page file inside the pages folder
+     * @param array<string, string> $routes URL pattern => page file
      */
     public function __construct(
         private array $routes,
@@ -64,7 +68,19 @@ final class Router
      */
     private function render(string $file, array $params): void
     {
-        $fullPath = $this->pagesPath . '/' . $file;
+        $isAdmin = str_starts_with($file, 'admin/');
+
+        if ($isAdmin) {
+            // The one gate for the whole admin area: every admin page except the login page
+            // requires a signed-in administrator, so a new page cannot be left open by mistake.
+            Auth::sendAdminHeaders();
+
+            if ($file !== self::ADMIN_LOGIN_FILE) {
+                Auth::requireLogin();
+            }
+        }
+
+        $fullPath = $isAdmin ? ROOT_PATH . '/' . $file : $this->pagesPath . '/' . $file;
 
         if (!is_file($fullPath)) {
             $this->notFound();
