@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * URL => page file inside the /pages folder.
- * {slug} matches lowercase letters, numbers and hyphens and is passed to the page as $params['slug'].
+ * {slug} and {token} match lowercase letters, numbers and hyphens and are passed to the page as $params.
  * A route whose page file does not exist yet simply shows the 404 page.
  */
 return [
@@ -20,4 +20,8 @@ return [
     '/contact'                       => 'contact.php',
     '/terms'                         => 'terms.php',
     '/privacy'                       => 'privacy.php',
+    '/newsletter'                    => 'newsletter/index.php',
+    '/newsletter/token'              => 'newsletter/token.php',
+    '/newsletter/confirm/{token}'    => 'newsletter/confirm.php',
+    '/newsletter/unsubscribe/{token}' => 'newsletter/unsubscribe.php',
 ];

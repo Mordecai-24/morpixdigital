@@ -79,6 +79,7 @@ $footerLink = 'text-sm text-muted transition-colors hover:text-brand-text';
     </div>
 </footer>
 
+<?php require ROOT_PATH . '/components/newsletter-popup.php'; ?>
 <?php require ROOT_PATH . '/components/whatsapp-button.php'; ?>
 
 <script src="<?= e(asset('js/main.js')) ?>" defer></script>

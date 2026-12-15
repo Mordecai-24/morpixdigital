@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Privacy Policy page.
  *
@@ -82,11 +83,12 @@ require ROOT_PATH . '/components/legal-header.php';
 
         <h3>Newsletter subscriptions</h3>
         <p>
-            If you subscribe to our newsletter, we collect your email address, the date you subscribed and whether you confirmed
-            your subscription.
+            If you subscribe to our newsletter, we collect your email address, the dates you subscribed and confirmed, and your
+            subscription status. As with our contact form, we also store a scrambled one-way code created from your IP address,
+            to help us show that the request to subscribe came from a real visitor.
         </p>
         <p>
-            <?= $confirm('the newsletter is not live yet. Keep this section only once the newsletter launches, and check that it matches how it works') ?>
+            <?= $confirm('check that this section matches how the newsletter works once you have tested it') ?>
         </p>
 
         <h2 id="how-we-use-information" class="scroll-mt-24">How we use your information</h2>
@@ -104,23 +106,19 @@ require ROOT_PATH . '/components/legal-header.php';
             message asking you to confirm your email address, and we will only send newsletters to subscribers who have confirmed.
             Every newsletter will include a link to unsubscribe, and you can also ask us to remove you at any time by emailing us.
         </p>
-        <p><?= $confirm('the newsletter and its confirmation and unsubscribe emails are planned, not live yet') ?></p>
-
+        <p><?= $confirm('check these statements once the confirmation and unsubscribe emails have been tested') ?></p>
         <h2 id="cookies-and-browser-storage" class="scroll-mt-24">Cookies and browser storage</h2>
         <ul>
             <li>
-                <strong>Session cookie (<code>morpix_session</code>).</strong> When you open a page with a form, we set this essential cookie.
-                It protects our forms against misuse and lets us show you a confirmation after you send a message. It is not used for
-                tracking or advertising, and it is deleted when you close your browser.
+                <strong>Session cookie (<code>morpix_session</code>).</strong> When you use a form on our website, including when our
+                newsletter pop-up appears, we set this essential cookie. It protects our forms against misuse and lets us show you a
+                confirmation after you send a message or confirm a subscription. It is not used for tracking or advertising, and it is
+                deleted when you close your browser.
             </li>
             <li>
-                <strong>Newsletter pop-up preference.</strong> Our newsletter pop-up will remember on your device, using your browser&rsquo;s
-                storage, whether you have closed it or subscribed, so that it does not keep appearing. This contains no personal
-                information. <?= $confirm('planned, not live yet. Keep only once the pop-up launches') ?>
-            </li>
-            <li>
-                <strong>Analytics and advertising.</strong> We do not currently use analytics or advertising cookies.
-                <?= $confirm('update this if you add analytics or advertising tools later') ?>
+                <strong>Newsletter pop-up preference.</strong> Our newsletter pop-up remembers on your device, using your browser&rsquo;s
+                local storage, whether it has been shown, closed or answered, so that it does not keep appearing. It stores only an expiry
+                date, not personal information. <?= $confirm('check this after testing the pop-up') ?>
             </li>
         </ul>
 
@@ -128,7 +126,7 @@ require ROOT_PATH . '/components/legal-header.php';
         <p>When you visit this website, your browser connects to the following services, which receive your IP address and browser details:</p>
         <ul>
             <li>
-                <strong>Cloudflare Turnstile</strong>, on our contact form, checks that you are a real visitor and not a bot.
+                <strong>Cloudflare Turnstile</strong>, on our contact and newsletter forms, checks that you are a real visitor and not a bot.
                 Cloudflare&rsquo;s own privacy policy applies to the information it receives.
             </li>
             <li>

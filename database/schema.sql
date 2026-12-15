@@ -113,3 +113,26 @@ CREATE TABLE IF NOT EXISTS blog_posts (
     CONSTRAINT fk_blog_posts_category FOREIGN KEY (category_id)
         REFERENCES blog_categories (id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Newsletter subscribers (double opt-in)
+-- Only 'active' subscribers ever receive newsletters.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+    id                        INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    email                     VARCHAR(190) NOT NULL,
+    status                    ENUM('pending', 'active', 'unsubscribed') NOT NULL DEFAULT 'pending',
+    confirm_token_hash        CHAR(64) NULL DEFAULT NULL COMMENT 'SHA-256 of the emailed token, never the token itself',
+    confirm_token_expires_at  DATETIME NULL DEFAULT NULL,
+    confirmation_sent_at      DATETIME NULL DEFAULT NULL,
+    source                    VARCHAR(30) NOT NULL DEFAULT 'website',
+    signup_ip_hash            CHAR(64) NULL DEFAULT NULL COMMENT 'Keyed hash of the IP at sign-up, never the raw address',
+    created_at                TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    confirmed_at              DATETIME NULL DEFAULT NULL,
+    unsubscribed_at           DATETIME NULL DEFAULT NULL,
+    updated_at                TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_newsletter_email (email),
+    UNIQUE KEY uq_newsletter_confirm_token (confirm_token_hash),
+    KEY idx_newsletter_status (status, confirmed_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

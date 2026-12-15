@@ -404,3 +404,51 @@ textarea.form-input {
     border: 0;
     border-top: 1px solid var(--color-line);
 }
+
+
+/* ---------- Newsletter pop-up ---------- */
+
+.newsletter-popup {
+    position: fixed;
+    left: 15px;
+    right: 15px;
+    bottom: max(15px, env(safe-area-inset-bottom));
+    z-index: 60;
+    max-width: 24rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.newsletter-popup[hidden] {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .newsletter-popup {
+        right: auto;
+        left: 24px;
+        bottom: 24px;
+    }
+}
+
+.newsletter-popup__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.newsletter-popup__close:hover {
+    color: var(--color-ink);
+}
