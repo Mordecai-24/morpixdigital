@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Admin dashboard overview. Reached only by signed-in administrators (the Router enforces this).
  */
@@ -65,7 +66,8 @@ require ROOT_PATH . '/admin/partials/header.php';
                 <?php foreach ($recentInquiries as $inquiry): ?>
                     <li class="flex items-start justify-between gap-4 px-4 py-3">
                         <div>
-                            <p class="font-heading text-sm font-medium text-ink"><?= e($inquiry['full_name']) ?></p>
+                            <a href="<?= e(url('/admin/inquiries/' . (int) $inquiry['id'])) ?>"
+                                class="font-heading text-sm font-medium text-ink hover:text-brand-text"><?= e($inquiry['full_name']) ?></a>
                             <p class="text text--small"><?= e($inquiry['service']) ?></p>
                         </div>
                         <div class="text-right text-sm text-muted">

@@ -41,4 +41,7 @@ return [
     '/admin/blog/preview'            => 'admin/blog/preview.php',
     '/admin/blog/{id}/edit'          => 'admin/blog/form.php',
     '/admin/blog/{id}/action'        => 'admin/blog/action.php',
+    '/admin/inquiries'               => 'admin/inquiries/index.php',
+    '/admin/inquiries/{id}'          => 'admin/inquiries/view.php',
+    '/admin/inquiries/{id}/action'   => 'admin/inquiries/action.php',
 ];
