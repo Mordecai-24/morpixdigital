@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Admin sidebar: menu, link to the public website, and sign-out.
  * Expects $adminSection, $adminUser and $csrfToken from admin/partials/header.php.
@@ -8,8 +9,8 @@
  */
 $adminNavItems = [
     'dashboard'   => ['label' => 'Dashboard',   'path' => '/admin',             'icon' => 'grid',      'ready' => true],
-    'portfolio'   => ['label' => 'Portfolio',   'path' => '/admin/portfolio',   'icon' => 'briefcase', 'ready' => true],    'blog'        => ['label' => 'Blog',        'path' => '/admin/blog',        'icon' => 'file-text', 'ready' => false],
-    'inquiries'   => ['label' => 'Inquiries',   'path' => '/admin/inquiries',   'icon' => 'mail',      'ready' => false],
+    'portfolio'   => ['label' => 'Portfolio',   'path' => '/admin/portfolio',   'icon' => 'briefcase', 'ready' => true],
+    'blog'        => ['label' => 'Blog',        'path' => '/admin/blog',        'icon' => 'file-text', 'ready' => true],    'inquiries'   => ['label' => 'Inquiries',   'path' => '/admin/inquiries',   'icon' => 'mail',      'ready' => false],
     'subscribers' => ['label' => 'Subscribers', 'path' => '/admin/subscribers', 'icon' => 'users',     'ready' => false],
     'newsletters' => ['label' => 'Newsletters', 'path' => '/admin/newsletters', 'icon' => 'send',      'ready' => false],
 ];
@@ -17,15 +18,16 @@ $adminNavItems = [
 $sidebarLink = 'flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm font-medium transition-colors';
 ?>
 <aside id="admin-sidebar" data-admin-sidebar
-       class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-line bg-white transition-transform duration-200 lg:translate-x-0">
+    class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-line bg-white transition-transform duration-200 lg:translate-x-0">
 
     <div class="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
         <a href="<?= e(url('/admin')) ?>" class="flex items-center" aria-label="Admin dashboard">
-            <?php $logoClass = 'h-7 w-auto'; require ROOT_PATH . '/components/logo.php'; ?>
+            <?php $logoClass = 'h-7 w-auto';
+            require ROOT_PATH . '/components/logo.php'; ?>
         </a>
         <button type="button" data-admin-menu-close
-                class="inline-flex h-10 w-10 items-center justify-center text-ink lg:hidden"
-                aria-label="Close menu">
+            class="inline-flex h-10 w-10 items-center justify-center text-ink lg:hidden"
+            aria-label="Close menu">
             <?= icon('close', 'h-5 w-5') ?>
         </button>
     </div>
@@ -37,8 +39,8 @@ $sidebarLink = 'flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm font-medi
                     <?php if ($item['ready']): ?>
                         <?php $isCurrent = $adminSection === $key; ?>
                         <a href="<?= e(url($item['path'])) ?>"
-                           class="<?= $sidebarLink ?> <?= $isCurrent ? 'border-brand bg-brand-tint text-ink' : 'border-transparent text-muted hover:bg-surface hover:text-ink' ?>"
-                           <?= $isCurrent ? 'aria-current="page"' : '' ?>>
+                            class="<?= $sidebarLink ?> <?= $isCurrent ? 'border-brand bg-brand-tint text-ink' : 'border-transparent text-muted hover:bg-surface hover:text-ink' ?>"
+                            <?= $isCurrent ? 'aria-current="page"' : '' ?>>
                             <?= icon($item['icon'], 'h-5 w-5') ?>
                             <?= e($item['label']) ?>
                         </a>
@@ -56,7 +58,7 @@ $sidebarLink = 'flex items-center gap-3 border-l-2 px-3 py-2.5 text-sm font-medi
 
     <div class="shrink-0 border-t border-line p-3">
         <a href="<?= e(url('/')) ?>" target="_blank" rel="noopener"
-           class="<?= $sidebarLink ?> border-transparent text-muted hover:bg-surface hover:text-ink">
+            class="<?= $sidebarLink ?> border-transparent text-muted hover:bg-surface hover:text-ink">
             <?= icon('external-link', 'h-5 w-5') ?>
             View website<span class="sr-only"> (opens in a new tab)</span>
         </a>

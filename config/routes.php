@@ -35,4 +35,10 @@ return [
     '/admin/portfolio/new'           => 'admin/portfolio/form.php',
     '/admin/portfolio/{id}/edit'     => 'admin/portfolio/form.php',
     '/admin/portfolio/{id}/action'   => 'admin/portfolio/action.php',
+    '/admin/blog'                    => 'admin/blog/index.php',
+    '/admin/blog/new'                => 'admin/blog/form.php',
+    '/admin/blog/categories'         => 'admin/blog/categories.php',
+    '/admin/blog/preview'            => 'admin/blog/preview.php',
+    '/admin/blog/{id}/edit'          => 'admin/blog/form.php',
+    '/admin/blog/{id}/action'        => 'admin/blog/action.php',
 ];
