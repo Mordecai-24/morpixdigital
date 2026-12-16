@@ -1,0 +1,19 @@
+# Uploaded files are served as plain files and must NEVER be executed.
+Options -Indexes -ExecCGI -MultiViews
+
+# Turn off every script handler for this folder.
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .pht .phar .cgi .pl .py
+RemoveType .php .phtml
+
+# Only images may be served at all. Anything else, including a script, is denied.
+<FilesMatch ".*">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(?i:jpe?g|png|webp|gif)$">
+    Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

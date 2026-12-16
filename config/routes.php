@@ -5,7 +5,7 @@ declare(strict_types=1);
  * URL => page file.
  * Files starting with "admin/" live in the /admin folder and require a signed-in administrator.
  * All others live in the /pages folder.
- * {slug} and {token} match lowercase letters, numbers and hyphens and are passed to the page as $params.
+ * {slug}, {token} and {id} match lowercase letters, numbers and hyphens and are passed to the page as $params.
  * A route whose page file does not exist yet simply shows the 404 page.
  */
 return [
@@ -31,4 +31,8 @@ return [
     '/admin'                         => 'admin/dashboard.php',
     '/admin/login'                   => 'admin/login.php',
     '/admin/logout'                  => 'admin/logout.php',
+    '/admin/portfolio'               => 'admin/portfolio/index.php',
+    '/admin/portfolio/new'           => 'admin/portfolio/form.php',
+    '/admin/portfolio/{id}/edit'     => 'admin/portfolio/form.php',
+    '/admin/portfolio/{id}/action'   => 'admin/portfolio/action.php',
 ];

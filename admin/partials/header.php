@@ -6,11 +6,15 @@
  */
 use App\Security\Auth;
 use App\Security\Csrf;
+use App\Security\Session;
 
 $adminTitle   = $adminTitle ?? 'Admin';
 $adminSection = $adminSection ?? '';
 $adminUser    = Auth::user();
 $csrfToken    = Csrf::token();
+
+// A one-time message left by the previous request (for example "Project added.").
+$adminFlash = Session::pull('admin_flash');
 
 require ROOT_PATH . '/admin/partials/head.php';
 ?>
@@ -56,3 +60,9 @@ require ROOT_PATH . '/admin/partials/head.php';
 
         <main id="admin-main" class="flex-1 px-4 py-8 lg:px-8 lg:py-10">
             <div class="mx-auto w-full max-w-6xl">
+
+                <?php if (is_array($adminFlash) && isset($adminFlash['text'])): ?>
+                    <div class="alert alert--<?= ($adminFlash['type'] ?? '') === 'error' ? 'error' : 'success' ?> mb-6" role="status">
+                        <?= e((string) $adminFlash['text']) ?>
+                    </div>
+                <?php endif; ?>

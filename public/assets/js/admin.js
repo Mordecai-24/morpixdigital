@@ -1,7 +1,11 @@
 /**
  * Morpix Digital: admin area script.
- * On small screens the sidebar is a slide-in drawer. On desktop it is always visible.
+ * 1. On small screens the sidebar is a slide-in drawer. On desktop it is always visible.
+ * 2. Forms with data-confirm ask "Are you sure?" before they are sent.
+ * 3. A file input with data-image-input shows a preview of the chosen image.
  */
+
+// ----- Sidebar drawer -----
 (function () {
     'use strict';
 
@@ -67,4 +71,48 @@
     });
 
     render();
+})();
+
+// ----- Confirm before destructive actions -----
+(function () {
+    'use strict';
+
+    document.addEventListener('submit', function (event) {
+        var form = event.target;
+
+        if (form && form.matches && form.matches('form[data-confirm]')) {
+            if (!window.confirm(form.getAttribute('data-confirm'))) {
+                event.preventDefault();
+            }
+        }
+    });
+})();
+
+// ----- Image preview -----
+(function () {
+    'use strict';
+
+    var input = document.querySelector('[data-image-input]');
+    var preview = document.querySelector('[data-image-preview]');
+
+    if (!input || !preview) {
+        return;
+    }
+
+    var currentUrl = null;
+
+    input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+
+        if (!file || file.type.indexOf('image/') !== 0) {
+            return;
+        }
+
+        if (currentUrl) {
+            URL.revokeObjectURL(currentUrl);
+        }
+
+        currentUrl = URL.createObjectURL(file);
+        preview.src = currentUrl;
+    });
 })();

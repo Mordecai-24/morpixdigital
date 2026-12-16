@@ -8,8 +8,7 @@
  */
 $adminNavItems = [
     'dashboard'   => ['label' => 'Dashboard',   'path' => '/admin',             'icon' => 'grid',      'ready' => true],
-    'portfolio'   => ['label' => 'Portfolio',   'path' => '/admin/portfolio',   'icon' => 'briefcase', 'ready' => false],
-    'blog'        => ['label' => 'Blog',        'path' => '/admin/blog',        'icon' => 'file-text', 'ready' => false],
+    'portfolio'   => ['label' => 'Portfolio',   'path' => '/admin/portfolio',   'icon' => 'briefcase', 'ready' => true],    'blog'        => ['label' => 'Blog',        'path' => '/admin/blog',        'icon' => 'file-text', 'ready' => false],
     'inquiries'   => ['label' => 'Inquiries',   'path' => '/admin/inquiries',   'icon' => 'mail',      'ready' => false],
     'subscribers' => ['label' => 'Subscribers', 'path' => '/admin/subscribers', 'icon' => 'users',     'ready' => false],
     'newsletters' => ['label' => 'Newsletters', 'path' => '/admin/newsletters', 'icon' => 'send',      'ready' => false],
